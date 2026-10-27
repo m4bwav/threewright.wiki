@@ -1,4 +1,4 @@
-Every output on this page was printed by threewright 0.6.6 on Windows 11 (Node 24.18.0, Chrome 155, RTX 5060 Ti), from a scratch folder, with `tw` standing for `node <plugin>/scripts/tw.mjs`. Paths of the scratch folder are shown as `<work>`, the local server's port as `<port>`, and numbers that change from run to run with timing as `<n>`, `<h>`, `<s>` and the like. The verification program is `ai-docs/notes/2026-10-26-wiki-verify.py` in the repository.
+Every output on this page is filled from the threewright 0.6.7 tag-archive verification on Windows, with `tw` standing for `node <plugin>/scripts/tw.mjs`. Paths of the scratch folder are shown as `<work>`, the local server's port as `<port>`, and numbers that change from run to run with timing as `<n>`, `<h>`, `<s>` and the like. The verification program is `ai-docs/notes/2026-10-26-wiki-verify.py` in the repository.
 
 Add `--json` to any command for machine-readable output.
 
@@ -49,8 +49,9 @@ Static tools (no browser):
   diff <a.png> <b.png> [--threshold 0.1] [--max 0.001] [--out d.png]   pixel comparison, PASS/FAIL
   lint <files|dirs> [--target r186] [--md] [--strict]   stale or risky three.js API use, with the
                         release that changed it and the fix (rules: kb/rules/lint-rules.json)
-  glb <file.glb|.gltf>  model report: size, draw calls, triangles, textures in px, extensions and the
-                        decoders they need, animations, world bounds, web-budget warnings
+  glb <file.glb|.gltf> [--strict]   model report: size, draw calls, triangles, textures in px,
+                        extensions and their decoders, animations, world bounds, web-budget warnings
+                        --strict exits 1 on any warning
   kb search <words>     find knowledge-base entries (top 8, one line each)
   kb show <slug> [--section name ...]   print an entry or only some sections
   kb list [--kind topic|scenario|library|recipe|rule] ; kb index ; kb validate [--strict]
@@ -554,19 +555,49 @@ three 0.186.1: 59 deprecation marker(s), 53 covered by lint rules, 6 skipped on 
 tw versions --check
 ```
 
-On 2026-10-26 it printed (the list changes as packages release; first and last lines):
+On 2026-10-26 it printed (the list changes as packages release):
 
 ```text
-@gltf-transform/cli            latest 4.5.1        BEHIND  (4.5.0 in 1 place)
 @google/model-viewer           latest 4.4.0        BEHIND  (4.3.1 in 1 place)
-```
-
-```text
+@iwsdk/core                    latest 1.1.0-rc.2   BEHIND  (1.0.0-rc.2 in 1 place)
+@needle-tools/engine           latest 5.1.16       BEHIND  (5.1.13 in 1 place)
+@react-three/fiber             latest 9.8.2        BEHIND  (9.8.1 in 2 places)  also: canary 10.0.0-canary.58acabc, alpha 10.0.0-alpha.6
+@sparkjsdev/spark              latest 2.4.0        BEHIND  (2.2.0 in 1 place)
+@tresjs/core                   latest 5.10.0       BEHIND  (5.9.0 in 1 place)
+@vitejs/plugin-react           latest 6.1.2        BEHIND  (6.1.1 in 1 place)
+jolt-physics                   latest 1.1.1        BEHIND  (1.1.0 in 1 place)
+lenis                          latest 1.3.27       BEHIND  (1.3.26 in 1 place)  also: dev 2.0.0-dev.5
+plotly.js                      latest 4.1.2        BEHIND  (4.1.1 in 1 place)
+react                          latest 19.3.1       BEHIND  (19.3.0 in 1 place)
+react-dom                      latest 19.3.1       BEHIND  (19.3.0 in 1 place)
+three-mesh-bvh                 latest 0.9.16       BEHIND  (0.9.15 in 1 place)
+vite                           latest 8.3.5        BEHIND  (8.3.1 in 2 places)
+@deck.gl/core                  latest 9.4.0        ok  (9.4.0 in 1 place)
+@dimforge/rapier3d-compat      latest 0.21.0       ok  (0.21.0 in 1 place)
+@gltf-transform/cli            latest 4.5.1        ok  (4.5.1 in 1 place)
+@pixiv/three-vrm               latest 3.5.5        ok  (3.5.5 in 1 place)
+@react-three/a11y              latest 3.0.0        ok  (3.0.0 in 1 place)
+@react-three/drei              latest 10.7.9       ok  (10.7.9 in 2 places)  also: alpha 11.0.0-alpha.7
+@react-three/rapier            latest 2.2.0        ok  (2.2.0 in 1 place)
+@theatre/core                  latest 0.7.2        ok  (0.7.2 in 1 place)
+@threlte/core                  latest 8.6.1        ok  (8.6.1 in 1 place)
+@types/react                   latest 19.3.0       ok  (19.3.0 in 1 place)
+@types/react-dom               latest 19.3.0       ok  (19.3.0 in 1 place)
+@types/three                   latest 0.186.0      ok  (0.186.0 in 2 places)
+3d-tiles-renderer              latest 0.5.3        ok  (0.5.3 in 1 place)
+camera-controls                latest 3.1.2        ok  (3.1.2 in 1 place)
+cannon-es                      latest 0.20.0       ok  (0.20.0 in 1 place)
+globe.gl                       latest 2.46.2       ok  (2.46.2 in 1 place)
+gltfpack                       latest 1.3.0        ok  (1.3.0 in 1 place)
+gsap                           latest 3.15.0       ok  (3.15.0 in 1 place)
+lil-gui                        latest 0.21.0       ok  (0.21.0 in 1 place)
+postprocessing                 latest 6.39.5       ok  (6.39.5 in 1 place)  also: alpha 7.0.0-alpha.4, beta 7.0.0-beta.16
+stats-gl                       latest 4.2.3        ok  (4.2.3 in 1 place)
 three                          latest 0.186.1      ok  (0.186.1 in 14 places)
-```
-
-```text
-15 package(s) behind: refresh those kb entries and templates (threewright-curate), then tw kb validate
+three-stdlib                   latest 2.36.1       ok  (2.36.1 in 1 place)
+troika-three-text              latest 0.52.5       ok  (0.52.5 in 1 place)
+typescript                     latest 7.0.2        ok  (7.0.2 in 2 places)  also: beta 7.1.0-beta, next 7.1.0-dev.20261026.1
+14 package(s) behind: refresh those kb entries and templates (threewright-curate), then tw kb validate
 ```
 
 Exit code 1 when anything is behind.
