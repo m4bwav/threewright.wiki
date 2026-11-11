@@ -1,5 +1,3 @@
-# Works with
-
 threewright works on its own. These plugins either call it or are called by it. For each one, this page covers what passes between them, an example, and when the pair is worth having.
 
 ## polywright
