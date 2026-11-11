@@ -9,6 +9,7 @@ Using it
 - [Templates](Templates)
 - [Errors and edge cases](Errors-and-Edge-Cases)
 - [Recipes](Recipes)
+- [Works with](Works-with)
 - [FAQ](FAQ)
 
 The releases
