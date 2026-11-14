@@ -29,3 +29,7 @@ threewright works on its own. These plugins either call it or are called by it. 
 **Example.** Three lighting setups for a scene go out as one side-by-side question, and the next session builds from the chosen one.
 
 **Use both when** the choice is about taste, not about a budget the checks can settle.
+
+## fractalwright
+
+[fractalwright](https://github.com/m4bwav/fractalwright): fractalwright's fractal fields, distance-estimated 3D fractals and shaders are shown in three.js scenes built with threewright.
