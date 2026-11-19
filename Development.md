@@ -9,7 +9,7 @@ npm ci
 npm test
 ```
 
-Run both in `dev/`. `npm test` runs `node --test ../tests/*.test.mjs`: unit tests and browser tests that check every template. The v0.6.7 follow-up run on Windows gave 66 tests, 63 passed, 3 skipped, 0 failed:
+Run both in `dev/`. `npm test` runs `node --test ../tests/*.test.mjs`: unit tests and browser tests that check every template. The v1.6.0 run on Windows (2026-11-18) gave 74 tests, 71 passed, 3 skipped, 0 failed; the 0.6.7 run's summary is kept below:
 
 <!-- outputs: skip (node --test summary with timings; recorded in ai-docs/notes/2026-10-26-round2-followup.md) -->
 ```text

@@ -1,4 +1,4 @@
-threewright teaches an AI coding agent current three.js (r186, three 0.186.1) and gives it a way to prove a page works before it says so. It is a plugin of ten agent skills, a knowledge base of 91 entries, twelve verified starter templates and one command-line tool, `tw` (`node scripts/tw.mjs`, Node 22+, no dependencies). `tw` serves a page from 127.0.0.1 to a headless Chrome and reports what happened as text: errors, failed requests, renderer and scene numbers, and what the canvas shows.
+threewright teaches an AI coding agent current three.js (r186, three 0.186.1) and gives it a way to prove a page works before it says so. It is a plugin of ten agent skills, a knowledge base of 93 entries, twelve verified starter templates and one command-line tool, `tw` (`node scripts/tw.mjs`, Node 22+, no dependencies). `tw` serves a page from 127.0.0.1 to a headless Chrome and reports what happened as text: errors, failed requests, renderer and scene numbers, and what the canvas shows.
 
 The smallest real example copies a starter and checks it:
 
@@ -24,11 +24,11 @@ On these pages `tw` stands for `node <plugin>/scripts/tw.mjs`, where `<plugin>` 
 - [Templates](Templates): the twelve starters and how each was verified.
 - [Errors and edge cases](Errors-and-Edge-Cases): what `check`, `lint` and `glb` report, exit codes, known limits.
 - [Recipes](Recipes): check a page, upgrade an old project, inspect a model, make a video, catch a leak.
-- [Versions and upgrading](Versions-and-Upgrading): the releases and what changed, 0.6.7 included.
+- [Versions and upgrading](Versions-and-Upgrading): the releases and what changed, 1.6.0 included.
 - [FAQ](FAQ): GPUs, WebGPU, offline use, privacy, other agents.
 - [Development](Development): tests, evals, how a release is made.
 
-Elsewhere: the [README](https://github.com/m4bwav/threewright#readme), the [CHANGELOG](https://github.com/m4bwav/threewright/blob/main/CHANGELOG.md), the [releases](https://github.com/m4bwav/threewright/releases) and the [issues](https://github.com/m4bwav/threewright/issues). The current release is [0.6.7](https://github.com/m4bwav/threewright/releases/tag/v0.6.7) (2026-10-26).
+Elsewhere: the [README](https://github.com/m4bwav/threewright#readme), the [CHANGELOG](https://github.com/m4bwav/threewright/blob/main/CHANGELOG.md), the [releases](https://github.com/m4bwav/threewright/releases) and the [issues](https://github.com/m4bwav/threewright/issues). The current release is [1.6.0](https://github.com/m4bwav/threewright/releases/tag/v1.6.0) (2026-11-18).
 
 ## Works with other plugins
 

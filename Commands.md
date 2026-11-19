@@ -1,4 +1,4 @@
-Every output on this page is filled from the threewright 0.6.7 tag-archive verification on Windows, with `tw` standing for `node <plugin>/scripts/tw.mjs`. Paths of the scratch folder are shown as `<work>`, the local server's port as `<port>`, and numbers that change from run to run with timing as `<n>`, `<h>`, `<s>` and the like. The verification program is `ai-docs/notes/2026-10-26-wiki-verify.py` in the repository.
+Every output on this page is filled from the threewright 1.6.0 tag-archive verification on Windows, with `tw` standing for `node <plugin>/scripts/tw.mjs`. Paths of the scratch folder are shown as `<work>`, the local server's port as `<port>`, and numbers that change from run to run with timing as `<n>`, `<h>`, `<s>` and the like. The verification program is `ai-docs/notes/2026-11-18-wiki-verify.py` in the repository.
 
 Add `--json` to any command for machine-readable output.
 
@@ -29,6 +29,8 @@ Verify a page (file, folder with index.html, or URL); text first, images on requ
                         shader's error lines with source context; --dump writes .vert/.frag files
   perf <page> [--seconds 5] [--cpu-throttle 4]   frame time p50/p95/p99/max, frames over 33 ms,
                         draw calls and triangles per frame, geometry, texture and heap growth
+                        --fly "<js using u>" moves the camera each frame (u runs 0 to 1 over the run);
+                        bare --fly calls the page's window.flyThrough(u); --target-ms 16.7 fails when p95 is over
   shot <page> --out f.png [--canvas] [--alpha]   one screenshot; prints its token cost (.jpg or .webp
                         write that format, --quality 82, e.g. for a poster image)
                         (shot and sheet take --eval "<js>" to set a state first, e.g. scrollTo(0, 2000))
@@ -49,6 +51,9 @@ Static tools (no browser):
   diff <a.png> <b.png> [--threshold 0.1] [--max 0.001] [--out d.png]   pixel comparison, PASS/FAIL
   lint <files|dirs> [--target r186] [--md] [--strict]   stale or risky three.js API use, with the
                         release that changed it and the fix (rules: kb/rules/lint-rules.json)
+  look <render.png> <reference.png> [--min 70] [--sheet s.png] [--fit look.cube]   colour-grade match
+                        0-100 from OKLab statistics (brightness, tint, chroma, hue, contrast, detail);
+                        camera need not match; --fit writes a .cube LUT for LUTPass and re-scores
   glb <file.glb|.gltf> [--strict]   model report: size, draw calls, triangles, textures in px,
                         extensions and their decoders, animations, world bounds, web-budget warnings
                         --strict exits 1 on any warning
@@ -88,9 +93,9 @@ gpu: ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Ti (0x00002D04) Direct3D11 vs_5_0 ps
 cdn: 4 file(s) served locally (three@0.186.1 from cache)
 scene: Mesh 2, Scene 1, DirectionalLight 1
   meshes 2 · lights 1 · verts 4091 · tris 7744 · materials 2 · textures 0 · environment true · background #1b1d22
-bounds: center 0,0.94,0 size 6,<h>,6
+bounds: center 0,0.92,0 size 6,2.27,6
 camera: PerspectiveCamera pos 3,2.2,4 fov 45 near 0.1 far 100 aspect 1.78
-pixels: 46% differ from the background #1b1d22 · bbox x 0.06-0.94 y 0.23-1 · mean luma 0.45 · <n> colours
+pixels: 46% differ from the background #1b1d22 · bbox x 0.06-0.94 y 0.21-1 · mean luma 0.45 · <n> colours
 result: OK (no exceptions, errors, failed requests, three deprecations or scene warnings)
 ```
 
@@ -132,8 +137,11 @@ tw check site/ --against before.json
 The first run adds `saved before.json`; the second compares renderer and scene counts, object types, problems and the changed frame region:
 
 ```text
-against before.json (<time>): no changes
+against before.json (<time>): 1 change(s)
+  pixels: 5.2% of the frame changed · region x 0.38-0.63 y 0.19-0.59 · mean luma 0.45 -> 0.45
 ```
+
+The starter animates, so two runs of the unchanged page can differ by a few percent of the frame, as here (1.6.0 run). A static page prints `no changes`.
 
 Other `check` options: `--strict` also fails on any console warning (three's own deprecation warnings always fail), `--cycles 5 [--cycle "<js>"]` runs `window.__tw.cycle()` or the expression N times and fails on steady growth of geometries, textures or programs, `--shot a.png --sheet b.png --tree` makes extra outputs in the same browser launch, and `--actions "key KeyW 500; click 480,270; drag 100,100 300,120; wheel 480,270 -120; type hi; wait 500"` sends input first. A page that defines `render_game_to_text()` gets its text printed as `game:`.
 
@@ -477,8 +485,8 @@ spark  (library)  The most capable three.js Gaussian-splat engine, with streamin
 splat-scenes  (scenario)  Split by scene size: three r186's native WebGPU splat renderer for small to medium scenes, Spark on WebGL2 for large or streamed ones; KHR_gaussian_splatting is now ratified.
 gaussian-splats  (topic)  The native r186 splat renderer versus Spark, splat file formats, and which one to reach for by scene size.
 renderer-choice  (topic)  Which renderer to default to per scenario in r186, why, and what breaks if you pick the wrong one.
-post-processing  (topic)  EffectComposer for WebGLRenderer versus RenderPipeline and TSL display nodes for WebGPURenderer, and why they never mix.
 performance  (topic)  Draw call and triangle budgets by target device, instancing and batching, and the measurements that catch a slow scene in text.
+post-processing  (topic)  EffectComposer for WebGLRenderer versus RenderPipeline and TSL display nodes for WebGPURenderer, and why they never mix.
 games  (scenario)  Plain three.js plus Rapier is the default game stack; a fixed-timestep loop, an action-map input layer, and headless hooks that let a test step the game deterministically.
 ```
 
@@ -558,21 +566,28 @@ tw versions --check
 On 2026-10-26 it printed (the list changes as packages release):
 
 ```text
+@deck.gl/core                  latest 9.4.1        BEHIND  (9.4.0 in 1 place)  also: beta 10.0.0-alpha.1
 @google/model-viewer           latest 4.4.0        BEHIND  (4.3.1 in 1 place)
-@iwsdk/core                    latest 1.1.0-rc.2   BEHIND  (1.0.0-rc.2 in 1 place)
+@iwsdk/core                    latest 1.1.0        BEHIND  (1.0.0-rc.2 in 1 place)  also: next 1.2.0-rc.0
 @needle-tools/engine           latest 5.1.16       BEHIND  (5.1.13 in 1 place)
 @react-three/fiber             latest 9.8.2        BEHIND  (9.8.1 in 2 places)  also: canary 10.0.0-canary.58acabc, alpha 10.0.0-alpha.6
 @sparkjsdev/spark              latest 2.4.0        BEHIND  (2.2.0 in 1 place)
-@tresjs/core                   latest 5.10.0       BEHIND  (5.9.0 in 1 place)
-@vitejs/plugin-react           latest 6.1.2        BEHIND  (6.1.1 in 1 place)
+@threlte/core                  latest 8.7.0        BEHIND  (8.6.1 in 1 place)
+@tresjs/core                   latest 5.12.0       BEHIND  (5.9.0 in 1 place)
+@types/three                   latest 0.187.0      BEHIND  (0.186.0 in 2 places)
+@vitejs/plugin-react           latest 6.3.0        BEHIND  (6.1.1 in 1 place)
+3d-tiles-renderer              latest 0.5.4        BEHIND  (0.5.3 in 1 place)
+gsap                           latest 3.15.1       BEHIND  (3.15.0 in 1 place)  also: beta 4.0.0-beta.4
 jolt-physics                   latest 1.1.1        BEHIND  (1.1.0 in 1 place)
-lenis                          latest 1.3.27       BEHIND  (1.3.26 in 1 place)  also: dev 2.0.0-dev.5
-plotly.js                      latest 4.1.2        BEHIND  (4.1.1 in 1 place)
+lenis                          latest 1.3.27       BEHIND  (1.3.26 in 1 place)  also: dev 2.0.0-dev.6
+plotly.js                      latest 4.3.0        BEHIND  (4.1.1 in 1 place)
+postprocessing                 latest 6.39.6       BEHIND  (6.39.5 in 1 place)  also: alpha 7.0.0-alpha.4, beta 7.0.0-beta.16
 react                          latest 19.3.1       BEHIND  (19.3.0 in 1 place)
 react-dom                      latest 19.3.1       BEHIND  (19.3.0 in 1 place)
-three-mesh-bvh                 latest 0.9.16       BEHIND  (0.9.15 in 1 place)
-vite                           latest 8.3.5        BEHIND  (8.3.1 in 2 places)
-@deck.gl/core                  latest 9.4.0        ok  (9.4.0 in 1 place)
+three                          latest 0.187.0      BEHIND  (0.186.1 in 14 places)
+three-mesh-bvh                 latest 0.9.18       BEHIND  (0.9.15 in 1 place)
+troika-three-text              latest 0.53.1       BEHIND  (0.52.5 in 1 place)
+vite                           latest 8.3.8        BEHIND  (8.3.1 in 2 places)  also: beta 8.4.0-beta.1
 @dimforge/rapier3d-compat      latest 0.21.0       ok  (0.21.0 in 1 place)
 @gltf-transform/cli            latest 4.5.1        ok  (4.5.1 in 1 place)
 @pixiv/three-vrm               latest 3.5.5        ok  (3.5.5 in 1 place)
@@ -580,24 +595,17 @@ vite                           latest 8.3.5        BEHIND  (8.3.1 in 2 places)
 @react-three/drei              latest 10.7.9       ok  (10.7.9 in 2 places)  also: alpha 11.0.0-alpha.7
 @react-three/rapier            latest 2.2.0        ok  (2.2.0 in 1 place)
 @theatre/core                  latest 0.7.2        ok  (0.7.2 in 1 place)
-@threlte/core                  latest 8.6.1        ok  (8.6.1 in 1 place)
 @types/react                   latest 19.3.0       ok  (19.3.0 in 1 place)
 @types/react-dom               latest 19.3.0       ok  (19.3.0 in 1 place)
-@types/three                   latest 0.186.0      ok  (0.186.0 in 2 places)
-3d-tiles-renderer              latest 0.5.3        ok  (0.5.3 in 1 place)
 camera-controls                latest 3.1.2        ok  (3.1.2 in 1 place)
 cannon-es                      latest 0.20.0       ok  (0.20.0 in 1 place)
 globe.gl                       latest 2.46.2       ok  (2.46.2 in 1 place)
 gltfpack                       latest 1.3.0        ok  (1.3.0 in 1 place)
-gsap                           latest 3.15.0       ok  (3.15.0 in 1 place)
 lil-gui                        latest 0.21.0       ok  (0.21.0 in 1 place)
-postprocessing                 latest 6.39.5       ok  (6.39.5 in 1 place)  also: alpha 7.0.0-alpha.4, beta 7.0.0-beta.16
 stats-gl                       latest 4.2.3        ok  (4.2.3 in 1 place)
-three                          latest 0.186.1      ok  (0.186.1 in 14 places)
 three-stdlib                   latest 2.36.1       ok  (2.36.1 in 1 place)
-troika-three-text              latest 0.52.5       ok  (0.52.5 in 1 place)
-typescript                     latest 7.0.2        ok  (7.0.2 in 2 places)  also: beta 7.1.0-beta, next 7.1.0-dev.20261026.1
-14 package(s) behind: refresh those kb entries and templates (threewright-curate), then tw kb validate
+typescript                     latest 7.0.2        ok  (7.0.2 in 2 places)  also: beta 7.1.0-beta, next 7.1.0-dev.20261118.1
+22 package(s) behind: refresh those kb entries and templates (threewright-curate), then tw kb validate
 ```
 
 Exit code 1 when anything is behind.

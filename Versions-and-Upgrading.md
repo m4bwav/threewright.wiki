@@ -1,7 +1,15 @@
-threewright is installed from the repository, so a version is a git tag (`v0.6.7`) with a GitHub Release; nothing is published to npm. `.claude-plugin/plugin.json`, the root `plugin.json` and `dev/package.json` carry the same version. In Claude Code, update the `threewright` marketplace and then the plugin from the `/plugin` menu (not run for this page).
+threewright is installed from the repository, so a version is a git tag (`v1.6.0`) with a GitHub Release; nothing is published to npm. `.claude-plugin/plugin.json`, the root `plugin.json` and `dev/package.json` carry the same version. In Claude Code, update the `threewright` marketplace and then the plugin from the `/plugin` menu (not run for this page).
 
 | Version | Date | What changed |
 |---|---|---|
+| 1.6.0 | 2026-11-18 | threewright-shaders `hit-effects-tsl.md`: the six hit-effect recipes in TSL; shield overcharge veins in GLSL and TSL |
+| 1.5.0 | 2026-11-18 | threewright-shaders `hit-effects.md`: GLSL shield, capsule bullet holes, depth outline, beam, black hole, fbm |
+| 1.4.0 | 2026-11-18 | `tw lint` rule `setEffects-output-pass`; game-starter `?manual` and `__game.advance(seconds)`; kb x-ray silhouettes, light pools, sphere loops |
+| 1.3.0 | 2026-11-14 | `tw perf --fly` and `--target-ms`; render-critic reference |
+| 1.2.0 | 2026-11-11 | kb recipe `fft-ocean` |
+| 1.1.0 | 2026-11-10 | `tw look` colour-grade match and LUT fit; kb recipe `tsl-loom-warp` |
+| 1.0.0 | 2026-11-09 | first stable release, no behaviour change from 0.6.8 |
+| 0.6.8 | 2026-11-01 | threewright-games: hidden-tab delta jump, `THREE.Timer`, delta clamp |
 | 0.6.7 | 2026-10-26 | `glb --strict` added to help; static comparison fixture for the browser test; README counts, handoff and glTF Transform CLI pin corrected |
 | 0.6.6 | 2026-10-26 | kb topics `transparency-and-blending` and `models-for-the-web`; rendering pitfalls; `tw lint` note `composer-without-aa`; `tw glb` counts draw calls per node, warns on repeated meshes, BLEND double-sided materials and texture sides not a multiple of 4; threewright-assets asks polywright for models |
 | 0.6.5 | 2026-10-05 | root `plugin.json` for Copilot CLI and awesome-copilot; `tw lint` note `typed-buffer-attribute-copies` |
@@ -18,6 +26,14 @@ threewright is installed from the repository, so a version is a git tag (`v0.6.7
 | 0.1.0 | 2026-09-26 | first release |
 
 Dates are the CHANGELOG's. The details of every release are in the [CHANGELOG](https://github.com/m4bwav/threewright/blob/main/CHANGELOG.md).
+
+## From 0.6.7 to 1.6.0
+
+No page or script changes are needed: 1.0.0 declared the CLI, templates and knowledge base layout stable and changed no behaviour. What is new:
+
+- `tw look <render> <reference>` (1.1.0) and `tw perf --fly` / `--target-ms` (1.3.0); both are in the help on [Commands](Commands).
+- Knowledge base: 93 entries and 70 lint rules at 1.6.0 (table below). The new rule `setEffects-output-pass` (1.4.0) warns, so `tw lint --strict` can now fail on code that passed before.
+- threewright-shaders references `hit-effects.md` (GLSL, 1.5.0) and `hit-effects-tsl.md` (TSL for `WebGPURenderer`, 1.6.0), each backed by a fixture page the tests check.
 
 ## From 0.6.6 to 0.6.7
 
@@ -61,6 +77,7 @@ The knowledge base grew from 89 to 91 entries and the lint rules from 68 to 69, 
 | v0.6.5 | topic 23, scenario 13, library 30, recipe 20, rule 3, total 89 | 68 rules |
 | v0.6.6 | topic 25, scenario 13, library 30, recipe 20, rule 3, total 91 | 69 rules |
 | v0.6.7 | topic 25, scenario 13, library 30, recipe 20, rule 3, total 91 | 69 rules |
+| v1.6.0 | topic 25, scenario 13, library 30, recipe 22, rule 3, total 93 | 70 rules |
 
 ## From 0.6.3 or older
 

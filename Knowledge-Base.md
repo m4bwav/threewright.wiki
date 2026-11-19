@@ -1,7 +1,7 @@
-The knowledge base in `kb/` is what the skills read. At 0.6.7 it holds 91 entries, counted with `tw kb list --kind <kind>`:
+The knowledge base in `kb/` is what the skills read. At 1.6.0 it holds 93 entries, counted with `tw kb list --kind <kind>`:
 
 ```text
-topic 25, scenario 13, library 30, recipe 20, rule 3, total 91
+topic 25, scenario 13, library 30, recipe 22, rule 3, total 93
 ```
 
 Start at `kb/INDEX.md` (generated, one line per entry) and read `kb/SCHEMA.md` before editing.
@@ -57,7 +57,7 @@ polywright's `web-threejs` check target warns above 150k triangles, 2048 px imag
 
 ## Lint rules
 
-`kb/rules/lint-rules.json` holds the rules `tw lint` applies: 69 at 0.6.7, each with the release that changed the API, a message, a fix, a sample that must fire and an `ok` sample that must not. Rules come from three's own `@deprecated` markers (`tw deprecations` lists markers no rule covers yet) and from pitfalls found in real projects (`typed-buffer-attribute-copies` in 0.6.5, `composer-without-aa` in 0.6.6). Release numbers in rules were checked against npm tarballs.
+`kb/rules/lint-rules.json` holds the rules `tw lint` applies: 70 at 1.6.0, each with the release that changed the API, a message, a fix, a sample that must fire and an `ok` sample that must not. Rules come from three's own `@deprecated` markers (`tw deprecations` lists markers no rule covers yet) and from pitfalls found in real projects (`typed-buffer-attribute-copies` in 0.6.5, `composer-without-aa` in 0.6.6). Release numbers in rules were checked against npm tarballs.
 
 ## Changing it
 

@@ -8,7 +8,7 @@ threewright has ten skills. The hub, `threewright`, takes any three.js build, fi
 | `threewright-games` | browser games on Vite, TypeScript and Rapier with a fixed timestep, input actions and test hooks | `check`, `lint`, `shot` |
 | `threewright-web` | product viewers, scroll heroes, landing pages, globes, with a poster-first load and reduced motion | `check` |
 | `threewright-assets` | find, make, convert, optimize and license glTF models, textures, HDRIs and splats | `glb` |
-| `threewright-shaders` | TSL node materials, compute, node post-processing, GLSL where it still fits | `check` |
+| `threewright-shaders` | TSL node materials, compute, node post-processing, GLSL where it still fits; game hit effects (shield, bullet holes, outline, beam, black hole) in GLSL and TSL since 1.5.0 and 1.6.0 | `check` |
 | `threewright-r3f` | React Three Fiber and drei apps, built and then checked | `check` |
 | `threewright-debug` | black, blank, slow or wrong-looking pages, diagnosed with text first | `check`, `glb`, `scene`, `lint`, `shot`, `kb` |
 | `threewright-curate` | grow and correct the knowledge base; add lint rules after a three.js release | `kb`, `deprecations`, `versions` |

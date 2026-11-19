@@ -33,7 +33,7 @@ On the Windows 11 test machine (RTX 5060 Ti) it printed:
 
 ```text
 node v24.18.0 ok
-chrome C:\Program Files\Google\Chrome\Application\chrome.exe (Chrome/155.0.0.0)
+chrome C:\Program Files\Google\Chrome\Application\chrome.exe (Chrome/157.0.0.0)
 ffmpeg ok
 headless default: WebGL ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Ti (0x00002D04) Direct3D11 vs_5_0 ps_5_0, D3D11) · WebGPU adapter ok (nvidia blackwell)
 headless --gl swiftshader: WebGL ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver) · WebGPU no adapter
