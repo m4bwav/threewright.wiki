@@ -1,3 +1,12 @@
+New to this? Do these in order, skipping any you already have. `tw doctor` shows what is found at any point.
+
+1. Node.js 22 or newer ([Install Node](Install-Node)).
+2. Chrome or Chromium, for every command that opens a page ([Install Chrome](Install-Chrome)).
+3. Optional: ffmpeg, only for `tw video` ([Install ffmpeg](Install-Ffmpeg)).
+4. The plugin, as in [Install](#install) below.
+
+Stuck? See [Troubleshooting](Troubleshooting).
+
 ## Install
 
 In Claude Code (not run by the verification program):

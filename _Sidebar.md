@@ -1,8 +1,15 @@
 [Home](Home)
 
-Using it
+Setup
 
 - [Getting started](Getting-Started)
+- [Install Node](Install-Node)
+- [Install Chrome](Install-Chrome)
+- [Install ffmpeg](Install-Ffmpeg)
+- [Troubleshooting](Troubleshooting)
+
+Using it
+
 - [The skills](The-Skills)
 - [Commands](Commands)
 - [The knowledge base](Knowledge-Base)
