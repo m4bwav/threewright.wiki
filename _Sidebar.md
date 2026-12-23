@@ -12,6 +12,9 @@ Using it
 
 - [The skills](The-Skills)
 - [Commands](Commands)
+- [Testing a game](Testing-a-Game)
+- [Videos and loops](Videos-and-Loops)
+- [Command list](Command-List)
 - [The knowledge base](Knowledge-Base)
 - [Templates](Templates)
 - [Errors and edge cases](Errors-and-Edge-Cases)

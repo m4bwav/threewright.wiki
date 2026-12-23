@@ -1,4 +1,4 @@
-You need **Chrome or Chromium** for the `tw` commands that open your page: `check`, `scene`, `shot`, `sheet`, `perf`, `shaders`, `video` and `doctor`. `tw` starts it headless with a throwaway profile. `lint`, `glb`, `kb`, `templates`, `diff` and `deprecations` work without a browser. Browsers that Playwright or Puppeteer downloaded are found too.
+You need **Chrome or Chromium** for the `tw` commands that open your page, among them `check`, `shot`, `perf`, `video`, `play` and `doctor` ([the full list](Getting-Started#what-tw-needs)). `tw` starts it headless with a throwaway profile. `lint`, `glb`, `kb`, `templates`, `diff` and `deprecations` work without a browser. Browsers that Playwright or Puppeteer downloaded are found too.
 
 ## Do you already have it?
 
@@ -43,10 +43,10 @@ node scripts/tw.mjs doctor
 ```
 
 ```text
-chrome C:\Program Files\Google\Chrome\Application\chrome.exe (Chrome/158.0.0.0)
+chrome C:\Program Files\Google\Chrome\Application\chrome.exe (Chrome/159.0.0.0)
 ```
 
-That line is from Windows 11 on 2026-12-06; the full output is in [Getting started](Getting-Started#check-the-machine).
+That line is from Windows 11 on 2026-12-23; the full output is in [Getting started](Getting-Started#check-the-machine).
 
 ## If something goes wrong
 

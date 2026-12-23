@@ -1,7 +1,7 @@
-The knowledge base in `kb/` is what the skills read. At 1.6.0 it holds 93 entries, counted with `tw kb list --kind <kind>`:
+The knowledge base in `kb/` is what the skills read. At 1.47.0 it holds 112 entries, counted with `tw kb list --kind <kind>`:
 
 ```text
-topic 25, scenario 13, library 30, recipe 22, rule 3, total 93
+topic 25, scenario 13, library 30, recipe 41, rule 3, total 112
 ```
 
 Start at `kb/INDEX.md` (generated, one line per entry) and read `kb/SCHEMA.md` before editing.
@@ -18,7 +18,7 @@ Start at `kb/INDEX.md` (generated, one line per entry) and read `kb/SCHEMA.md` b
 
 ## Release ranges keep it current
 
-Every entry's frontmatter carries `applies_to` (`any`, `>=r152`, `<r152`, `r152-r186`, `r186`) and `status` (`current` or `legacy`). Current practice is written for the newest range; anything that only held for older releases lives in a `legacy` entry or a code fence marked `legacy`, with its range. An agent porting an old project still finds it, and an agent on a new one is never taught it. Legacy entries rank lower in search. Code fences in current entries are linted as r186 code by `tw kb validate`.
+Every entry's frontmatter carries `applies_to` (`any`, `>=r152`, `<r152`, `r152-r188`, `r188`) and `status` (`current` or `legacy`). Current practice is written for the newest range; anything that only held for older releases lives in a `legacy` entry or a code fence marked `legacy`, with its range. An agent porting an old project still finds it, and an agent on a new one is never taught it. Legacy entries rank lower in search. Code fences in current entries are linted as r188 code by `tw kb validate`.
 
 ## Searching and reading
 
@@ -57,7 +57,7 @@ polywright's `web-threejs` check target warns above 150k triangles, 2048 px imag
 
 ## Lint rules
 
-`kb/rules/lint-rules.json` holds the rules `tw lint` applies: 70 at 1.6.0, each with the release that changed the API, a message, a fix, a sample that must fire and an `ok` sample that must not. Rules come from three's own `@deprecated` markers (`tw deprecations` lists markers no rule covers yet) and from pitfalls found in real projects (`typed-buffer-attribute-copies` in 0.6.5, `composer-without-aa` in 0.6.6). Release numbers in rules were checked against npm tarballs.
+`kb/rules/lint-rules.json` holds the rules `tw lint` applies: 90 at 1.47.0, each with the release that changed the API, a message, a fix, a sample that must fire and an `ok` sample that must not. Rules come from three's own `@deprecated` markers (`tw deprecations` lists markers no rule covers yet) and from pitfalls found in real projects (`typed-buffer-attribute-copies` in 0.6.5, `composer-without-aa` in 0.6.6). Release numbers in rules were checked against npm tarballs.
 
 ## Changing it
 

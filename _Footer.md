@@ -1,1 +1,1 @@
-This wiki describes threewright [1.6.0](https://github.com/m4bwav/threewright/releases/tag/v1.6.0) and was last updated on 2026-11-18. The plugin is MIT licensed. Report problems in the [issues](https://github.com/m4bwav/threewright/issues).
+This wiki describes threewright [1.47.0](https://github.com/m4bwav/threewright/releases/tag/v1.47.0) and was last updated on 2026-12-23. The plugin is MIT licensed. Report problems in the [issues](https://github.com/m4bwav/threewright/issues).

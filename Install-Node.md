@@ -42,7 +42,7 @@ v24.18.0
 11.16.0
 ```
 
-That is from Windows 11 on 2026-12-06. Any Node 22 or later works.
+That is from Windows 11 on 2026-12-23. Any Node 22 or later works.
 
 ## If something goes wrong
 

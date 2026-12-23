@@ -9,25 +9,25 @@ npm ci
 npm test
 ```
 
-Run both in `dev/`. `npm test` runs `node --test ../tests/*.test.mjs`: unit tests and browser tests that check every template. The v1.6.0 run on Windows (2026-11-18) gave 74 tests, 71 passed, 3 skipped, 0 failed; the 0.6.7 run's summary is kept below:
+Run both in `dev/`. `npm test` runs `node --test ../tests/*.test.mjs`: unit tests and browser tests that check every template. The v1.47.0 run on Windows (2026-12-23):
 
-<!-- outputs: skip (node --test summary with timings; recorded in ai-docs/notes/2026-10-26-round2-followup.md) -->
+<!-- outputs: skip (node --test summary with timings; recorded in ai-docs/log/2026-12-23-025837-release-9191.md) -->
 ```text
-ℹ tests 66
-ℹ pass 63
+ℹ tests 234
+ℹ pass 231
 ℹ fail 0
 ℹ skipped 3
 ```
 
-The three skips are the templates with a build step (vite-ts, r3f, game-starter): they are built and their `dist` checked only when the template's own `node_modules` exists (`npm ci` in the template folder). Browser tests skip when no Chrome is found. The repository has no CI workflow; run the tests before committing.
+The three skips are the templates with a build step (vite-ts, r3f, game-starter): they are built and their `dist` checked only when the template's own `node_modules` exists (`npm ci` in the template folder). Browser tests skip when no Chrome is found. The repository has no CI workflow; run the tests before committing. They take about four minutes, most of it in Chrome.
 
 Since 0.6.7, the `--save`/`--against` assertion uses a static fixture. Comparing two independently animated starter runs could report a real pixel change on a busy machine. The separate perf test still measures the animated starter.
 
-Every CLI change has a test in `tests/`. `scripts/tw.mjs` stays dependency-free and runs on Windows, macOS and Linux.
+Every CLI change has a test in `tests/`. An option has to be in the help, in the list in `scripts/tw.mjs` and in the code; a test compares the three, and also refuses a text for agents that names an option `tw` does not have. `scripts/tw.mjs` stays dependency-free and runs on Windows, macOS and Linux.
 
 ## The knowledge base
 
-Edit `kb/**/*.md` by `kb/SCHEMA.md`, then:
+Edit `kb/**/*.md` by `kb/SCHEMA.md`, then run these, and `python dev/build_directory.py`, which renews the copy in `directory/`:
 
 ```sh
 tw kb validate --strict
@@ -48,4 +48,4 @@ Bump `.claude-plugin/plugin.json`, the root `plugin.json` and `dev/package.json`
 
 ## The wiki
 
-The wiki's examples are run by `ai-docs/notes/2026-10-26-wiki-verify.py`, which downloads a tag's source archive into a scratch folder and runs every command the pages show; its saved output is next to it. `ai-docs/notes/2026-10-26-github-wiki.md` says how to update the wiki for the next release.
+The wiki's examples are run by `ai-docs/notes/2026-12-23-wiki-verify.py`, which downloads a tag's source archive into a scratch folder and runs every command the pages show; its saved output is next to it. `2026-12-23-wiki-build-pages.py` fills that output into the page sources. `ai-docs/notes/2026-10-26-github-wiki.md` says how to update the wiki for the next release.

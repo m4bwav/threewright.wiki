@@ -1,6 +1,6 @@
 ## Does it need a GPU?
 
-No. Headless Chrome uses the real GPU when there is one and SwiftShader (software WebGL) when there is not; `--gl swiftshader` forces the software path. SwiftShader has no WebGPU adapter, so WebGPU pages fall back to WebGL 2 there. `tw doctor` shows which you have ([Getting started](Getting-Started#check-the-machine)).
+No. Headless Chrome uses the real GPU when there is one and SwiftShader (software WebGL) when there is not; `--gl swiftshader` forces the software path. With Chrome 157 and older, SwiftShader had no WebGPU adapter, so WebGPU pages fell back to WebGL 2 there; with Chrome 159 it has one. `tw doctor` shows which you have ([Getting started](Getting-Started#check-the-machine)).
 
 ## Does WebGPU get tested?
 
@@ -20,11 +20,11 @@ No telemetry and no credentials. The page under test makes its own requests. `tw
 
 ## Which three.js version does it teach?
 
-r186 (three 0.186.1). Older APIs are kept in entries marked `legacy` with their release range, so an agent porting an old project can read them; `tw lint` names the release that changed each one. `tw lint --target r186` sets the release to lint against when it cannot be read from a pinned URL.
+r188 (three 0.188.0). Older APIs are kept in entries marked `legacy` with their release range, so an agent porting an old project can read them; `tw lint` names the release that changed each one. `tw lint --target r188` sets the release to lint against when it cannot be read from a pinned URL.
 
 ## Can I use it without Claude Code?
 
-Yes: copy `skills/*` into the agent's skill folder and keep the plugin folder where the skills can find `scripts/`, `kb/` and `templates/` ([Getting started](Getting-Started#install)). `tw` is plain Node and needs no agent. The root `plugin.json` (0.6.5) is read by GitHub Copilot CLI; the 0.6.5 CHANGELOG records an install with Copilot CLI 1.0.92.
+Yes: copy `skills/*` into the agent's skill folder and keep the plugin folder where the skills can find `scripts/`, `kb/` and `templates/` ([Getting started](Getting-Started#install)). `tw` is plain Node and needs no agent. The root `plugin.json` is read by GitHub Copilot CLI and carries the same version as the plugin.
 
 ## Does it make 3D models?
 
@@ -32,7 +32,11 @@ No. `threewright-assets` finds, converts and optimizes models and `tw glb` repor
 
 ## What about React Three Fiber, games, video?
 
-Each has its skill and a template: `threewright-r3f` with `r3f`, `threewright-games` with `game-starter`, `threewright-video` with `video-turntable` ([The skills](The-Skills), [Templates](Templates)).
+Each has its skill and a template: `threewright-r3f` with `r3f`, `threewright-games` with `game-starter`, `threewright-video` with `video-turntable` ([The skills](The-Skills), [Templates](Templates)). How to test a game is on [its own page](Testing-a-Game), and so is [recording](Videos-and-Loops).
+
+## Can it tell me whether a change made the page faster?
+
+Yes: `tw perf old/ --ab new/` runs both in turn and says faster, slower or within noise ([Commands](Commands#perf---ab-recorded)). Compare at least four rounds, the default. The numbers come from your machine; a phone is another matter.
 
 ## Is XR supported?
 

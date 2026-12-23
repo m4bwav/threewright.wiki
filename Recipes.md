@@ -13,7 +13,7 @@ tw shot site/ --out shot.png
 1. `lint` catches stale APIs before anything runs. On the starter it printed:
 
 ```text
-three r186 (pinned URL) · 1 file(s)
+three r188 (pinned URL) · 1 file(s)
 0 error(s), 0 warning(s)
 ```
 
@@ -26,7 +26,7 @@ three r186 (pinned URL) · 1 file(s)
 tw lint old/
 ```
 
-Each finding names the release that changed the API and the fix (output on [Commands](Commands#lint)). Fix the errors first: they are APIs that no longer exist in r186 (`examples/js`, `THREE.OrbitControls`). Then read the legacy map:
+Each finding names the release that changed the API and the fix (output on [Commands](Commands#lint)). Fix the errors first: they are APIs that no longer exist in r188 (`examples/js`, `THREE.OrbitControls`). Then read the legacy map:
 
 ```sh
 tw kb show current-vs-legacy
@@ -62,10 +62,37 @@ tw video site/ --out turn.mp4 --seconds 1 --fps 10
 ```
 
 ```text
-wrote <work>\turn.mp4 · 10 frames at 10 fps (1s) · 32 KB · driver virtual clock · took <s>
+wrote <work>\turn.mp4 · 10 frames at 10 fps (1s) · 31 KB · driver virtual clock · took <s>
 ```
 
 The virtual clock steps the page frame by frame, so the video has exactly `seconds x fps` frames whatever the machine's speed. For a seamless product loop start from the `video-turntable` template, whose `window.__tw.renderFrame(i, fps)` drives each frame.
+
+## Send somebody one file
+
+```sh
+tw pack site/ --out one.html
+```
+
+The result opens by double-click, with three.js inside, and `tw` has opened it once from its `file://` address ([Commands](Commands#pack)). `pack` needs `rolldown` or `esbuild` in your project.
+
+## Test a game before you share it
+
+```sh
+tw play dist/ --monkey --seconds 60 --seed 1
+tw play dist/ --bot bot.mjs --delays 0,300 --softlock 2
+```
+
+A minute of random keys finds crashes; a bot with a goal finds dead ends and tells whether the difficulty is real. The whole order is on [Testing a game](Testing-a-Game#a-reasonable-order).
+
+## Make a loop without a jump
+
+```sh
+tw video turn/ --out loop.mp4 --seconds 3 --fps 30 --frames-dir frames
+tw loopseam frames
+tw pops frames
+```
+
+`loopseam` compares the last step with the others, `pops` looks for a single wrong frame ([Videos and loops](Videos-and-Loops)).
 
 ## Find a shader error
 

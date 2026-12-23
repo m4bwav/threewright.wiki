@@ -48,7 +48,7 @@ ffmpeg -version
 ffmpeg version 9.0.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers
 ```
 
-That is the first line on Windows 11 on 2026-12-06; `ffprobe -version` prints the same with `ffprobe` in front.
+That is the first line on Windows 11 on 2026-12-23; `ffprobe -version` prints the same with `ffprobe` in front.
 
 ## If something goes wrong
 

@@ -2,15 +2,15 @@ threewright has ten skills. The hub, `threewright`, takes any three.js build, fi
 
 | Skill | Owns | `tw` commands its skill files name |
 |---|---|---|
-| `threewright` | any three.js build, fix or upgrade with current r186 APIs, from one HTML file to a Vite or React app | `check`, `lint`, `video`, `kb`, `glb` |
-| `threewright-docs` | 3D charts and figures for READMEs, reports, wikis, Office files, notebooks and Claude artifacts, with a fallback (GLB, turntable GIF or MP4, PNG plus a data table) where three.js cannot run | `check` |
+| `threewright` | any three.js build, fix or upgrade with current r188 APIs, from one HTML file to a Vite or React app | `check`, `lint`, `video`, `kb`, `glb` |
+| `threewright-docs` | 3D charts, figures and interactive explainers for READMEs, reports, wikis, Office files, notebooks and Claude artifacts, with a fallback (GLB, turntable GIF or MP4, PNG plus a data table) where three.js cannot run | `check`, `explain`, `palette` |
 | `threewright-video` | frame-exact videos, GIFs and stills: turntables, explainers, social clips, transparent overlays | `video` |
-| `threewright-games` | browser games on Vite, TypeScript and Rapier with a fixed timestep, input actions and test hooks | `check`, `lint`, `shot` |
+| `threewright-games` | browser games on Vite, TypeScript and Rapier with a fixed timestep, input actions and test hooks, and a checklist for "done" | `check`, `play`, `feel`, `clearance`, `shot`, `sheet`, `perf`, `score`, `size`, `glb`, `glb-inspect`, `lint`, `video` |
 | `threewright-web` | product viewers, scroll heroes, landing pages, globes, with a poster-first load and reduced motion | `check` |
 | `threewright-assets` | find, make, convert, optimize and license glTF models, textures, HDRIs and splats | `glb` |
-| `threewright-shaders` | TSL node materials, compute, node post-processing, GLSL where it still fits; game hit effects (shield, bullet holes, outline, beam, black hole) in GLSL and TSL since 1.5.0 and 1.6.0 | `check` |
+| `threewright-shaders` | TSL node materials, compute, node post-processing, GLSL where it still fits; game hit effects, clay and pencil looks, lighting, transparency, ray tracing and sampling, each on its own reference page | `check`, `shaders`, `shot`, `diff`, `feel`, `lint` |
 | `threewright-r3f` | React Three Fiber and drei apps, built and then checked | `check` |
-| `threewright-debug` | black, blank, slow or wrong-looking pages, diagnosed with text first | `check`, `glb`, `scene`, `lint`, `shot`, `kb` |
+| `threewright-debug` | black, blank, slow or wrong-looking pages, diagnosed with text first | `check`, `scene`, `lint`, `glb`, `shot`, `diff`, `video`, `kb` |
 | `threewright-curate` | grow and correct the knowledge base; add lint rules after a three.js release | `kb`, `deprecations`, `versions` |
 
 ## threewright-assets and polywright
